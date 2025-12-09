@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>USA Random Email Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      background: #f5f5f7;
+      color: #111827;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+    input[type="number"] {
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      width: 120px;
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    button.secondary {
+      background: #111827;
+    }
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      font-family: monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .footer {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 1rem;
+      text-align: right;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .small {
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>USA Random Email Generator</h1>
+    <p class="small">
+      Generates realistic mixed male/female US-style emails using
+      Gmail, Outlook, Yahoo, iCloud & AOL – with mostly name-only usernames and a few with 2‑digit numbers.
+    </p>
+    <div class="controls">
+      <div>
+        <label for="count">How many emails?</label>
+        <input id="count" type="number" min="1" max="5000" value="50">
+        <div class="hint">Tip: 10–500 is ideal for quick testing.</div>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button id="generateBtn" disabled>
+          ⚙️ Generate
+        </button>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button id="downloadBtn" class="secondary" disabled>
+          ⬇️ Download .txt
+        </button>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <span id="status" class="badge">
+          ⏳ Loading names...
+        </span>
+      </div>
+    </div>
+
+    <label for="output">Generated emails</label>
+    <textarea id="output" placeholder="Emails will appear here..."></textarea>
+    <div class="hint">
+      • ~70% emails have only names (no digits) • ~30% have a small 2‑digit number • Gmail is most common for realism.
+    </div>
+    <div class="footer">
+      Static generator – safe for testing & practice lists only.
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
